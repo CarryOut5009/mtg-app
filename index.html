@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="My Cards">
+<title>My Cards</title>
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><strong>My Cards</strong><button id="syncBtn" type="button">Sync: off</button></header>
+<main>
+
+<section id="scan">
+  <p class="hint">Lay up to 9 cards flat with a small gap between them. Good light, no sleeves glare, all names readable.</p>
+  <label class="big">Take a photo<input id="camera" type="file" accept="image/*" capture="environment" hidden></label>
+  <label class="btn">Choose a photo<input id="library" type="file" accept="image/*" hidden></label>
+  <label>Box or location <input id="box" placeholder="e.g. Box 3"></label>
+  <p id="scanStatus" role="status"></p>
+  <div id="review" class="grid"></div>
+  <button id="addScanned" class="big" type="button" hidden></button>
+  <h2>Add by name</h2>
+  <div class="row"><input id="addName" list="names" placeholder="Card name" aria-label="Card name"><button id="addOne" type="button">Find</button></div>
+  <datalist id="names"></datalist>
+  <details><summary>Paste a list</summary>
+    <textarea id="bulk" rows="6" placeholder="4 Lightning Bolt&#10;1 Sol Ring" aria-label="List of cards"></textarea>
+    <button id="bulkAdd" type="button">Look up list</button>
+  </details>
+</section>
+
+<section id="cards" hidden>
+  <input id="q" type="search" placeholder="Do I have it? Search name, type or effect" aria-label="Search your cards">
+  <div class="row filters">
+    <select id="fColor" aria-label="Color"><option value="">Any color</option><option value="W">White</option><option value="U">Blue</option><option value="B">Black</option><option value="R">Red</option><option value="G">Green</option><option value="M">Multicolor</option><option value="C">Colorless</option><option value="L">Land</option></select>
+    <select id="fType" aria-label="Type"><option value="">Any type</option><option>Creature</option><option>Instant</option><option>Sorcery</option><option>Artifact</option><option>Enchantment</option><option>Planeswalker</option><option>Land</option></select>
+    <button id="viewArt" type="button" aria-pressed="true">Art</button><button id="viewSheet" type="button" aria-pressed="false">Sheet</button>
+  </div>
+  <p id="count"></p>
+  <div id="art" class="grid"></div>
+  <div id="sheet" class="scroll" hidden></div>
+  <button id="more" type="button" hidden>Show more</button>
+</section>
+
+<section id="decks" hidden>
+  <div class="row"><select id="deckPick" aria-label="Deck"></select><button id="newDeck" type="button">New deck</button></div>
+  <div id="deckEdit" hidden>
+    <label>Deck name <input id="deckName"></label>
+    <div class="row"><input id="deckCard" list="names" placeholder="Add a card" aria-label="Card to add"><button id="deckAdd" type="button">Add</button></div>
+    <details><summary>Edit as a list</summary>
+      <textarea id="deckList" rows="10" aria-label="Deck list"></textarea>
+      <button id="deckSave" type="button">Save list</button>
+    </details>
+    <p id="deckSummary" role="status"></p>
+    <div id="deckCards" class="grid"></div>
+    <button id="copyMissing" type="button">Copy missing cards</button>
+    <button id="deleteDeck" type="button" class="danger">Delete deck</button>
+  </div>
+</section>
+
+<section id="setup" hidden>
+  <h2>Sync phone and PC</h2>
+  <p class="hint">Saves your collection to a private GitHub repository. Enter the same two values on each device.</p>
+  <label>Data repository <input id="repo" placeholder="yourname/mtg-data" autocapitalize="off" autocorrect="off"></label>
+  <label>Access token <input id="token" type="password" autocomplete="off"></label>
+  <button id="saveSync" type="button">Save and sync</button>
+  <button id="forgetSync" type="button">Turn sync off on this device</button>
+  <p id="syncStatus" role="status"></p>
+  <h2>Backup</h2>
+  <button id="exportCsv" type="button">Export spreadsheet (CSV)</button>
+  <button id="exportJson" type="button">Export backup file</button>
+  <label class="btn">Restore backup file<input id="importJson" type="file" accept=".json,application/json" hidden></label>
+  <p class="hint">Card data and images from Scryfall. Not affiliated with Scryfall or Wizards of the Coast.</p>
+</section>
+</main>
+
+<nav>
+  <button data-tab="scan" type="button" aria-current="page">Scan</button>
+  <button data-tab="cards" type="button">Cards</button>
+  <button data-tab="decks" type="button">Decks</button>
+  <button data-tab="setup" type="button">Setup</button>
+</nav>
+<dialog id="dlg"></dialog>
+<script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
